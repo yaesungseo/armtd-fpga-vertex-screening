@@ -1,0 +1,68 @@
+{
+  "seed": 1,
+  "random_obstacles": 20,
+  "total_obstacles": 24,
+  "q0": [
+    -0.16084215696921489,
+    0.36320915380635377,
+    -0.5771934911608585,
+    -1.1839045349458892,
+    2.5345082768138987,
+    0.31829538242427491
+  ],
+  "qdot0": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "time_steps": 100,
+  "constraint_groups": 7200,
+  "trials_seconds": [
+    [
+      1.013173625,
+      0.52090758333333331
+    ],
+    [
+      0.997960625,
+      0.518682
+    ],
+    [
+      1.0111810416666667,
+      0.508395875
+    ],
+    [
+      1.001487125,
+      0.50435508333333334
+    ],
+    [
+      1.0414669583333334,
+      0.51063829166666663
+    ],
+    [
+      1.0035650833333334,
+      0.50859633333333332
+    ],
+    [
+      0.99926233333333336,
+      0.50843295833333335
+    ],
+    [
+      0.99520666666666668,
+      0.50226116666666665
+    ],
+    [
+      0.99860166666666672,
+      0.51278908333333328
+    ]
+  ],
+  "median_seconds": [
+    1.001487125,
+    0.50859633333333332
+  ],
+  "median_ratio": 1.9691198291506886,
+  "comparison": "Full nested A_con,b_con,k_con cells are isequaln to original for every trial.",
+  "scope": "CPU-only obstacle constraint generation, including buffering, polytope construction, screening and output storage; excludes FRS building, self-intersection and optimization."
+}

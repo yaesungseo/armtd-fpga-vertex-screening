@@ -1,0 +1,10 @@
+Historical run: 2026-11-30, Questa Altera Starter 2025.2.
+Testbench result excerpt; vendor startup/license text omitted.
+
+# Errors: 0, Warnings: 0
+# Errors: 0, Warnings: 0
+# Errors: 0, Warnings: 0
+# ** Note: PASS: 274 vertex cases; all margins, keep bits, cycles and protocol assertions
+# Errors: 0, Warnings: 1
+
+Full source log remains in the original local research workspace.

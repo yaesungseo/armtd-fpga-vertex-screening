@@ -1,0 +1,12 @@
+build/
+work/
+rerun/
+transcript
+*.wlf
+modelsim.ini
+__pycache__/
+.DS_Store
+*.dat
+results/ghdl.log
+SLACK_DRAFT.md
+local_notes/

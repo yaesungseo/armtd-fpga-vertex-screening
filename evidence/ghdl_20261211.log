@@ -1,0 +1,21 @@
+/Library/Frameworks/Python.framework/Versions/3.11/bin/python3 reference.py
+REFERENCE PASS: 274 cases, 180 real; raw real vertex mismatches: 0
+Synthetic boundary case: raw falsely discards; guarded retains as intended.
+
+ghdl --version
+GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]
+ Compiled with GNAT Version: 14.2.0
+ static elaboration, LLVM JIT code generator
+Written by Tristan Gingold.
+
+Copyright (C) 2003 - 2026 Tristan Gingold.
+GHDL is free software, covered by the GNU General Public License.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+ghdl -a --std=08 --workdir=build rtl/vertex_types.vhd rtl/vertex_screen.vhd tb/tb_vertex_screen.vhd
+
+ghdl -e --std=08 --workdir=build tb_vertex_screen
+
+ghdl -r --std=08 --workdir=build tb_vertex_screen --assert-level=error
+tb/tb_vertex_screen.vhd:126:5:@4607026ns:(report note): PASS: 274 vertex cases; all margins, keep bits, cycles and protocol assertions
+

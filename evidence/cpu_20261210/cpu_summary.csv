@@ -1,0 +1,5 @@
+method,median_ms_per_180_groups,p95_ms_per_180_groups,ratio_original_over_method
+original_loop,10.365916666666665,10.97059375,1.0
+vectorized_including_signs,3.6471692708333334,4.3395234375000005,2.8421814006724673
+cached_signs,3.03370703125,3.575375,3.41691421086087
+sign_preparation_only,0.7304960937499999,0.7744140625,not_applicable

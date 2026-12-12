@@ -1,0 +1,41 @@
+1. What does our VHDL actually compute?
+This video explains the code, rather than demonstrating a speedup. MATLAB generates obstacle constraints. Our VHDL prototype evaluates a vertex screening calculation, which helps decide which constraint groups to retain for further planning.
+
+2. Inputs: a small, concrete example
+We use two parameters and two constraint rows. At the vertices, each parameter is plus or minus one. The first row is two times x one, plus x two, minus two. The second is minus x one, plus two times x two, minus one.
+
+3. One lane for each vertex
+Two parameters give four vertices. The hardware has a lane for each vertex. It broadcasts each incoming coefficient to the active lanes. Each lane updates its own accumulator on the same clock edge. The prototype supports up to sixty four lanes.
+
+4. Dependency masks choose add or subtract
+The mask identifies the parameters used by a term. Bit zero refers to x one, and bit one to x two. For a product term, the parity of the selected negative signs decides whether to add or subtract the coefficient. No general multiplier is needed for these vertex signs.
+
+5. Row 1 / load the threshold
+First, load the threshold, b equals two. Every active lane starts at minus two. The input is widened before negation to avoid overflowing the most negative input value.
+
+6. Row 1 / coefficient 2, mask 000001
+The first coefficient is two, with the x one mask. Lanes zero and two add two. Lanes one and three subtract two. The four accumulators now contain zero, minus four, zero, and minus four.
+
+7. Row 1 / coefficient 1, mask 000010
+The second coefficient is one, with the x two mask. The first two lanes add one, and the last two subtract one. Row one is complete. These values become the current maxima.
+
+8. Row 2 / reset accumulators, preserve maxima
+For the next row, reset the accumulators to minus b, which is minus one. Keep the previous maxima. The accumulator is the current row value; the maximum remembers the largest completed row value.
+
+9. Row 2 / negative coefficient -1
+The next coefficient is negative one. Adding a negative coefficient subtracts one, while subtracting it adds one. This produces minus two, zero, minus two, and zero.
+
+10. Row 2 / finish and update maxima
+The final term gives row two results of zero, two, minus four, and minus two. Compare each result against the stored maximum for that vertex. The final margins are one, two, minus one, and minus two.
+
+11. Outputs: margins and keep flags
+The raw flag is one when the maximum residual is at most zero. In this example, vertices two and three are flagged. The host would retain the constraint group for further planning. This flag is a screening result, not a safe motion certificate.
+
+12. Fixed point and the guarded flag
+The implementation uses fixed point. Coefficients have twenty four fractional bits, and accumulation uses forty eight bits. A guarded flag allows a small coefficient rounding allowance. With two terms, the allowance is two least significant bits. It does not change this exact integer example.
+
+13. How MATLAB maps to the VHDL
+The MATLAB reference builds the term signs and evaluates a matrix expression. VHDL expresses the same calculation as clocked data movement and parallel lane updates. The state machine controls when thresholds, coefficients, and results are valid.
+
+14. What is validated, and what remains?
+Questa passed two hundred seventy four test cases, including output, cycle, and protocol checks. This animation is an explanation of the code, not a recording of hardware execution. Timing and resource analysis remain pending. Parallel structure alone does not establish an end to end speedup.
